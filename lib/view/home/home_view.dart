@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../controller/auth_controller.dart';
+import '../debug/notification_debug_view.dart';
 import '../students/students_list_view.dart';
 
 class HomeView extends StatelessWidget {
@@ -27,6 +29,16 @@ class HomeView extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Home'),
         actions: [
+          if (kDebugMode)
+            IconButton(
+              tooltip: 'Notification debug',
+              icon: const Icon(Icons.notifications_outlined),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const NotificationDebugView(),
+                ),
+              ),
+            ),
           IconButton(
             tooltip: 'Sign out',
             icon: const Icon(Icons.logout),
